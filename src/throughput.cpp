@@ -106,7 +106,8 @@ main()
 	profile_stats AliasProfile = {};
 	{
 		categorical Cat = {};
-		MakeCategorical(5, (F64[]){0.1, 0.2, 0.5, 0.1, 0.1}, &Cat);
+		F64 p[] = {0.1, 0.2, 0.5, 0.1, 0.1};
+		MakeCategorical(5, p, &Cat);
 		volatile F64 x;
 		for (I32 J = 0; J < Warmup; ++J) {
 			x = RandomCategorical(&Rng, &Cat);
@@ -120,7 +121,7 @@ main()
 			U64 Elapsed = ReadTSC() - Start;
 			IncrementStats(&AliasProfile, Elapsed);
 		}
-		free(Cat->AliasTable);
+		free(Cat.AliasTable);
 	}
 
 	printf("RandomU64 Throughput : %.2f ± %.2f ns / Sample\n",
