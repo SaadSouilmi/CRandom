@@ -136,7 +136,7 @@ RandomNormal(rng *Rng)
 				F64 YY = -log1p(-RandomUniform(Rng));
 				if (YY + YY > XX*XX)
 				{
-					return ((RAbs >> 8) & 1) ? -(ZigNorR + XX) : ZigNorR + XX;
+					return Sign ? -(ZigNorR + XX) : ZigNorR + XX;
 				}
 			}
 		}

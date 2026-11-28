@@ -1,23 +1,58 @@
+#include <string.h>
 #include <math.h>
+
+internal void
+MatZero(matrix* A)
+{
+	memset(A, 0, sizeof(F64)*A->NRows*A->NCols);
+}
 
 internal void
 _MatMul_mm(matrix* C, const matrix* A, const matrix* B)
 {
+	for (U64 i = 0; i < C->NRows; ++i) {
+		for (U64 k = 0; k < A->NCols; ++k) {
+			for (U64 j = 0; j < C->NCols; ++j) {
+				mat_at(C, i, j) += mat_at(A, i, k) * mat_at(B, k, j);
+			}
+		}
+	}
 }
 
 internal void
 _MatMul_mt(matrix* C, const matrix* A, const matrix* B)
 {
+	for (U64 i = 0; i < C->NRows; ++i) {
+		for (U64 k = 0; k < A->NCols; ++k) {
+			for (U64 j = 0; j < C->NCols; ++j) {
+				mat_at(C, i, j) += mat_at(A, i, k) * mat_at(B, k, j);
+			}
+		}
+	}
 }
 
 internal void
 _MatMul_tm(matrix* C, const matrix* A, const matrix* B)
 {
+	for (U64 i = 0; i < C->NRows; ++i) {
+		for (U64 k = 0; k < A->NCols; ++k) {
+			for (U64 j = 0; j < C->NCols; ++j) {
+				mat_at(C, i, j) += mat_at(A, i, k) * mat_at(B, k, j);
+			}
+		}
+	}
 }
 
 internal void
 _MatMul_tt(matrix* C, const matrix* A, const matrix* B)
 {
+	for (U64 i = 0; i < C->NRows; ++i) {
+		for (U64 k = 0; k < A->NCols; ++k) {
+			for (U64 j = 0; j < C->NCols; ++j) {
+				mat_at(C, i, j) += mat_at(A, i, k) * mat_at(B, k, j);
+			}
+		}
+	}
 }
 
 internal I32
@@ -30,6 +65,7 @@ MatMul(matrix* C, const matrix* A, const matrix* B, I32 At, I32 Bt)
 
 	if (ARows != C->NRows || BCols != C->NCols || ACols != BRows) { return 1; }
 	
+	MatZero(C);
 	switch ((At<<1)|Bt)
 	{
 		case 0b00: { _MatMul_mm(C, A, B); }
