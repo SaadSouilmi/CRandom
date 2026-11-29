@@ -11,16 +11,17 @@ of understanding as much as possible how things work. I use components from diff
 for now I use [PCG64](https://www.pcg-random.org/index.html) as the main rng. I also use numpy's implementation
 for ziggurat.
 
-**Distributions implemented so far are:**
-| Distribution | Time (mean ± SD, ns/sample) | Throughput (million samples/s) |
-|---|---:|---:|
-| Uniform 64-bit integer | 1.05 ± 0.03 | 952 |
-| Uniform 32-bit integer | 1.05 ± 0.02 | 952 |
-| Uniform [0, 1) | 1.05 ± 0.03 | 952 |
-| Standard normal | 3.41 ± 0.18 | 293 |
-| Exponential (rate = 1) | 3.43 ± 0.22 | 292 |
-| Categorical | 5.62 ± 0.14 | 178 |
+## Throughput
 
-Throughput was measured under `-O2` and `-march=native`. The reported SD is the sample standard deviation across 1,000 batches.
+![Sampling throughput on both benchmark machines](assets/throughput.svg)
+
+- **MacBook Air M4 (arm64)**. 4 performance cores, 6 efficiency cores,
+  16 GB of memory, macOS 26.6.2, and Apple Clang 17.0.0.
+- **Intel Xeon Gold 6134 (x86-64)**. Two 8-core sockets, 32 logical CPUs,
+  Ubuntu 22.04.3 LTS, and GCC 11.4.0. The run was pinned to logical CPU 2.
+
+Both runs used one thread and were built with `-O2 -march=native`. Whiskers
+show the mean plus and minus one sample SD across 1,000 batch-average
+timings, converted to throughput.
 
 
