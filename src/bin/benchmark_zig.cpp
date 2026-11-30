@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <math.h>
 
-#include "base.h"
-#include "profile.h"
-#include "random.h"
+#include "../base.h"
+#include "../profile.h"
+#include "../random.h"
 
-#include "profile.cpp"
-#include "random.cpp"
+#include "../profile.cpp"
+#include "../random.cpp"
 
 typedef struct DoubleSample { F64 X1; F64 X2; } DoubleSample;
 

@@ -1,11 +1,11 @@
 #include <stdio.h>
 
-#include "base.h"
-#include "profile.h"
-#include "random.h"
+#include "../base.h"
+#include "../profile.h"
+#include "../random.h"
 
-#include "profile.cpp"
-#include "random.cpp"
+#include "../profile.cpp"
+#include "../random.cpp"
 
 I32
 main()

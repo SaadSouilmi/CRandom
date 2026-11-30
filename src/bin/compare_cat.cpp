@@ -1,11 +1,11 @@
 #include <stdio.h>
 
-#include "base.h"
-#include "profile.h"
-#include "random.h"
+#include "../base.h"
+#include "../profile.h"
+#include "../random.h"
 
-#include "profile.cpp"
-#include "random.cpp"
+#include "../profile.cpp"
+#include "../random.cpp"
 
 internal U64
 Bisect(F64 U, const F64 *CDF, U64 N) // Binary search the index J s.t U < CDF[J]
